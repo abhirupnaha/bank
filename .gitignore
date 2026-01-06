@@ -1,0 +1,65 @@
+# =========================
+# Build outputs
+# =========================
+/target/
+/build/
+out/
+
+# =========================
+# IDE files
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Spring Boot
+# =========================
+spring-boot-devtools.properties
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+application-*.yml
+application-*.properties
+
+# =========================
+# Maven
+# =========================
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# =========================
+# Gradle
+# =========================
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# =========================
+# Test reports
+# =========================
+/surefire-reports/
+/failsafe-reports/
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.swp
+*~
