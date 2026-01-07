@@ -98,7 +98,7 @@ public class AccountsController {
         return ResponseEntity.ok().body(buildVersion);
     }
     
-    @GetMapping("/java-vesion")
+    @GetMapping("/java-version")
     public ResponseEntity<String> javaVersion() {
         return ResponseEntity.ok().body(environment.getProperty("JAVA_HOME"));
     }

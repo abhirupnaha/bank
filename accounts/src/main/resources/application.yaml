@@ -1,4 +1,10 @@
 spring:
+  config:
+    import:
+      - application_qa.yaml
+      - application_prod.yaml
+  profiles:
+    active: qa
   application:
     name: accounts
   output:
