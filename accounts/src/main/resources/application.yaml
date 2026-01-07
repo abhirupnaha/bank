@@ -19,3 +19,15 @@ spring:
       ddl-auto: validate
 server:
   port: 8080
+
+build:
+  version: "0.1"
+
+accounts:
+  message: "Welcome to Bank "
+  contactDetails:
+    name: "Abhirup Naha - Developer"
+    email: "abhirup@abhirup.com"
+  onCallSupport:
+    - (555) 555-1234
+    - (555) 523-1345
