@@ -1,4 +1,10 @@
 spring:
+  config:
+    import:
+      - application_qa.yaml
+      - application_prod.yaml
+  profiles:
+    active: prod
   application:
     name: cards
   output:
@@ -16,3 +22,15 @@ spring:
       ddl-auto: validate
 server:
   port: 9000
+
+build:
+  version: "0.1"
+
+cards:
+  message: "Welcome to Bank "
+  contactDetails:
+    name: "Abhirup Naha - Developer"
+    email: "abhirup@abhirup.com"
+  onCallSupport:
+    - (555) 555-1234
+    - (555) 523-1345

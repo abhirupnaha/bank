@@ -1,5 +1,7 @@
 package com.abhirup.cards.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,18 +12,30 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.abhirup.cards.dto.CardDto;
+import com.abhirup.cards.dto.CardsContactInfoDto;
 import com.abhirup.cards.dto.ResponseDto;
 import com.abhirup.cards.service.CardService;
 
 import jakarta.validation.constraints.Pattern;
-import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("cards")
 public class CardController {
     
     private final CardService cardSrv;
+    private final String buildVersion;
+    private final CardsContactInfoDto cardsContacts;
+
+    @Autowired
+    public CardController(
+        CardService cardSrv,
+        @Value("${build.version}") String buildVersion,
+        CardsContactInfoDto cardsContacts
+    ) {
+        this.cardSrv = cardSrv;
+        this.buildVersion = buildVersion;
+        this.cardsContacts = cardsContacts;
+    }
 
     @GetMapping("/healthcheck")
     public ResponseEntity<String> healthcheck() {
@@ -52,5 +66,15 @@ public class CardController {
     ) {
         CardDto cd = cardSrv.fetchCardDetails(mobileNo);
         return new ResponseEntity<>(cd, HttpStatus.OK);
+    }
+
+    @GetMapping("/build-version")
+    public ResponseEntity<String> getBuildVersion() {
+        return ResponseEntity.ok().body(buildVersion);
+    }
+
+    @GetMapping("/contacts")
+    public ResponseEntity<CardsContactInfoDto> getContacts() {
+        return ResponseEntity.ok().body(cardsContacts);
     }
 }
