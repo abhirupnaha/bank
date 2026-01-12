@@ -17,5 +17,8 @@ spring:
           clone-on-start: true # will clone git repo on startup
           force-pull: true # pull git repo every time it servers configuration
 
+encrypt:
+  key: E3B68BB75CFDBA34EA345E51587EDF87
+
 server:
   port: 8071
