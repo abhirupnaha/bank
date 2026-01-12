@@ -2,13 +2,20 @@ spring:
   application:
     name: configserver
   profiles:
-    active: native
+    # active: native # profile when config file is stored in local filesystem. classpath or filesystem.
+    active: git
   cloud:
     config:
       server:
-        native:
-          search-locations: "classpath:/config" # to read config inside the project
-          # search-locations: "file:///home/ahhirup/config" # to read config from file system
+        # native:
+        #   search-locations: "classpath:/config" # to read config inside the project
+        #   # search-locations: "file:///home/ahhirup/config" # to read config from file system
+        git:
+          uri: "https://github.com/abhirupnaha/bank-config.git" # uri of git repo
+          default-label: master # git branch
+          timeout: 5
+          clone-on-start: true # will clone git repo on startup
+          force-pull: true # pull git repo every time it servers configuration
 
 server:
   port: 8071
