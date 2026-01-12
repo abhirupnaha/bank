@@ -1,13 +1,8 @@
-spring:
-  config:
-    activate:
-      on-profile: qa
-
 build:
   version: "0.1.rc"
 
-accounts:
-  message: "Welcome to Bank qa rest api"
+cards:
+  message: "Welcome to Bank qa rest api "
   contactDetails:
     name: "Abhirup Naha - qa lead"
     email: "abhirup@qa.com"

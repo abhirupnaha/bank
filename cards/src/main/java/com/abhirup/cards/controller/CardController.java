@@ -1,6 +1,5 @@
 package com.abhirup.cards.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +25,7 @@ public class CardController {
     private final String buildVersion;
     private final CardsContactInfoDto cardsContacts;
 
-    @Autowired
+    // @Autowired
     public CardController(
         CardService cardSrv,
         @Value("${build.version}") String buildVersion,

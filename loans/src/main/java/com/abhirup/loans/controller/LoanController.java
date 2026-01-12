@@ -1,6 +1,5 @@
 package com.abhirup.loans.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
@@ -28,7 +27,7 @@ public class LoanController {
     private final Environment env;
     private final ContactInfoDto contactInfo;
 
-    @Autowired
+    // @Autowired
     public LoanController(
         LoanService ls,
         @Value("${build.version}") String bv,

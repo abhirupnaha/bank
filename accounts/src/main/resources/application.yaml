@@ -1,15 +1,13 @@
 spring:
-  config:
-    import:
-      - application_qa.yaml
-      - application_prod.yaml
-  profiles:
-    active: qa
   application:
     name: accounts
   output:
     ansi:
       enabled: always
+  config:
+    import: "optional:configserver:http://localhost:8071" # in the url "configserver" is not the name of the the configserver service
+  profiles:
+    active: qa
   datasource:
     url: jdbc:h2:mem:testdb
     driver-class-name: org.h2.Driver
@@ -25,15 +23,3 @@ spring:
       ddl-auto: validate
 server:
   port: 8080
-
-build:
-  version: "0.1"
-
-accounts:
-  message: "Welcome to Bank "
-  contactDetails:
-    name: "Abhirup Naha - Developer"
-    email: "abhirup@abhirup.com"
-  onCallSupport:
-    - (555) 555-1234
-    - (555) 523-1345

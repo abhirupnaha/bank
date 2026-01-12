@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
         WebRequest request
     ) {
         System.out.println("LoanAlreadyExistsException occured");
-        // le.printStackTrace();
+        le.printStackTrace();
         return new ResponseEntity<>(
             ErrorResponseDto.builder()
                 .apiPath(request.getDescription(false))
